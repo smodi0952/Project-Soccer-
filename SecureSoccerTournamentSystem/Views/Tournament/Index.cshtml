@@ -1,0 +1,39 @@
+﻿@model IEnumerable<SecureSoccerTournamentSystem.Models.Tournament>
+
+<h2>Tournaments</h2>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="search" class="form-control" placeholder="Search by tournament name" />
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="location" class="form-control" placeholder="Search by location" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TournamentName</td>
+                <td>@item.Location</td>
+                <td>@item.TournamentDate.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.TournamentId" class="btn btn-sm btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

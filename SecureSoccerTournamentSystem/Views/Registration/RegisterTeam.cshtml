@@ -1,0 +1,35 @@
+﻿@model SecureSoccerTournamentSystem.ViewModels.TeamRegistrationViewModel
+
+<h2>Register Team</h2>
+
+<form asp-action="RegisterTeam" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="TeamName" class="form-label"></label>
+        <input asp-for="TeamName" class="form-control" />
+        <span asp-validation-for="TeamName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CoachName" class="form-label"></label>
+        <input asp-for="CoachName" class="form-control" />
+        <span asp-validation-for="CoachName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TournamentId" class="form-label">Tournament</label>
+        <select asp-for="TournamentId" asp-items="Model.TournamentOptions" class="form-control"></select>
+        <span asp-validation-for="TournamentId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DocumentFile" class="form-label">Upload Document</label>
+        <input asp-for="DocumentFile" type="file" class="form-control" />
+        <span asp-validation-for="DocumentFile" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit Registration</button>
+</form>

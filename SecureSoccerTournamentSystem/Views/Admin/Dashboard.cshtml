@@ -1,0 +1,30 @@
+﻿<h2>Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Tournaments</h5>
+            <p>@ViewBag.TournamentCount</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Registrations</h5>
+            <p>@ViewBag.RegistrationCount</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Pending Registrations</h5>
+            <p>@ViewBag.PendingCount</p>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="CreateTournament" class="btn btn-primary">Create Tournament</a>
+    <a asp-action="ManageTournaments" class="btn btn-secondary">Manage Tournaments</a>
+    <a asp-action="ReviewRegistrations" class="btn btn-success">Review Registrations</a>
+</div>

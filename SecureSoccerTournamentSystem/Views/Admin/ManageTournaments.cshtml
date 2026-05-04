@@ -1,0 +1,25 @@
+﻿@model IEnumerable<SecureSoccerTournamentSystem.Models.Tournament>
+
+<h2>Manage Tournaments</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Created</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TournamentName</td>
+                <td>@item.Location</td>
+                <td>@item.TournamentDate.ToShortDateString()</td>
+                <td>@item.CreatedAt</td>
+            </tr>
+        }
+    </tbody>
+</table>

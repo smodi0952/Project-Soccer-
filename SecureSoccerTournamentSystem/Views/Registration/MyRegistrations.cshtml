@@ -1,0 +1,32 @@
+﻿@model IEnumerable<SecureSoccerTournamentSystem.Controllers.MyRegistrationItem>
+
+<h2>My Registrations</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Team</th>
+            <th>Tournament</th>
+            <th>Status</th>
+            <th>Submitted</th>
+            <th>Document</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TeamName</td>
+                <td>@item.TournamentName</td>
+                <td>@item.Status</td>
+                <td>@item.SubmittedAt</td>
+                <td><a href="@item.DocumentPath" target="_blank">View</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

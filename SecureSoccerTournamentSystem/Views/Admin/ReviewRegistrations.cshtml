@@ -1,0 +1,43 @@
+﻿@model IEnumerable<SecureSoccerTournamentSystem.Controllers.AdminRegistrationItem>
+
+<h2>Review Registrations</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Team</th>
+            <th>Coach</th>
+            <th>Tournament</th>
+            <th>Status</th>
+            <th>Document</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TeamName</td>
+                <td>@item.CoachName</td>
+                <td>@item.TournamentName</td>
+                <td>@item.Status</td>
+                <td><a href="@item.DocumentPath" target="_blank">View</a></td>
+                <td>
+                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.RegistrationId" />
+                        <input type="hidden" name="status" value="Approved" />
+                        <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                    </form>
+
+                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.RegistrationId" />
+                        <input type="hidden" name="status" value="Rejected" />
+                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,30 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build folders
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Logs
+*.log
+logs/
+
+# SQL Server local database files
+*.mdf
+*.ldf
+
+# Secrets / local config
+appsettings.Development.json
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db

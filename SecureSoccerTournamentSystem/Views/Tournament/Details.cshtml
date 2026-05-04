@@ -1,0 +1,9 @@
+﻿@model SecureSoccerTournamentSystem.Models.Tournament
+
+<h2>@Model.TournamentName</h2>
+
+<p><strong>Location:</strong> @Model.Location</p>
+<p><strong>Date:</strong> @Model.TournamentDate.ToShortDateString()</p>
+<p><strong>Description:</strong> @Model.Description</p>
+
+<a asp-controller="Registration" asp-action="RegisterTeam" class="btn btn-primary">Register Team</a>

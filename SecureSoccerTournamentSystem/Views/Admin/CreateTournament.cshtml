@@ -1,0 +1,35 @@
+﻿@model SecureSoccerTournamentSystem.Models.Tournament
+
+<h2>Create Tournament</h2>
+
+<form asp-action="CreateTournament" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="TournamentName" class="form-label"></label>
+        <input asp-for="TournamentName" class="form-control" />
+        <span asp-validation-for="TournamentName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Location" class="form-label"></label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TournamentDate" class="form-label"></label>
+        <input asp-for="TournamentDate" type="date" class="form-control" />
+        <span asp-validation-for="TournamentDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
